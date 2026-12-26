@@ -5,6 +5,14 @@
 !.gitkeep
 !**/.gitkeep
 
+##### dotenv
+.env
+*.env
+
+!template.env
+!.template.env
+!dot.template.env
+
 ##### OS
 ### Mac OS X
 .DS_Store
