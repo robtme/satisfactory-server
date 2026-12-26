@@ -9,9 +9,11 @@
 !/secrets/*.example
 
 # Docker project persistent data and bind mounts
-/data/
-/config/
-/volumes/
+config/*
+satisfactory-server/*
+
+!config/.gitkeep
+!satisfactory-server/.gitkeep
 
 # Docker image exports
 *.docker.tar
