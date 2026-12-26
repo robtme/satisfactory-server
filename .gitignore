@@ -1,1 +1,5 @@
 !.gitignore
+
+##### dotenv
+.env
+*.env
