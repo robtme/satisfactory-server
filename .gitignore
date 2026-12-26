@@ -3,3 +3,7 @@
 ##### dotenv
 .env
 *.env
+
+!template.env
+!.template.env
+!dot.template.env
