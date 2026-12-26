@@ -19,4 +19,11 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-
+### Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+.hidden
+*.swp
