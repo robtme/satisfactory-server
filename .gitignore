@@ -62,3 +62,22 @@ Desktop.ini
 
 # Recycle Bin used on file shares
 $RECYCLE.BIN/
+
+### WSL
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+artifacts/
+**/Properties/launchSettings.json
+$tf/
+AppPackages/
+BundleArtifacts/
+_pkginfo.txt
+wsl-builder/prepare-assets/prepare-assets
+wsl-builder/prepare-build/prepare-build
+*Zone.Identifier
+**/*Zone.Identifier
+*.Identifier
+Linux
