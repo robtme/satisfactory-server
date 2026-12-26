@@ -29,3 +29,17 @@ ipch/
 *.vbw
 _Pvt_Extensions
 
+### Jetbrains
+.idea/
+.idea/*
+*.sln.iml
+*.iml
+*.ipr
+cmake-build-*/
+*.iws
+out/
+.idea_modules/
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
