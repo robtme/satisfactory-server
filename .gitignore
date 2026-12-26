@@ -5,13 +5,5 @@
 *.env
 
 !template.env
-!placeholder.env
-!example.env
-
 !.template.env
-!.placeholder.env
-!.example.env
-
 !dot.template.env
-!dot.placeholder.env
-!dot.example.env
