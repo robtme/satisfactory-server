@@ -1,1 +1,18 @@
 !.gitignore
+
+##### Docker
+# Docker secrets
+.secrets
+/secrets/*
+
+!/secrets/.gitkeep
+!/secrets/*.example
+
+# Docker project persistent data and bind mounts
+/data/
+/config/
+/volumes/
+
+# Docker image exports
+*.docker.tar
+*.docker.tar.gz
