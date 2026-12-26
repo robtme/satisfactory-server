@@ -4,3 +4,85 @@
 !**/.keep
 !.gitkeep
 !**/.gitkeep
+
+##### OS
+### Mac OS X
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+### Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+.hidden
+*.swp
+
+### Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+*.dll
+*.exe
+*.ink
+
+# Windows Azure Build Output
+csx/
+*.build.csdef
+
+# Windows Store app package directory
+AppPackages/
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+### WSL
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+artifacts/
+**/Properties/launchSettings.json
+$tf/
+AppPackages/
+BundleArtifacts/
+_pkginfo.txt
+wsl-builder/prepare-assets/prepare-assets
+wsl-builder/prepare-build/prepare-build
+*Zone.Identifier
+**/*Zone.Identifier
+*.Identifier
+Linux
