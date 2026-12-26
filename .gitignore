@@ -94,3 +94,22 @@ wsl-builder/prepare-build/prepare-build
 **/*Zone.Identifier
 *.Identifier
 Linux
+
+##### Docker
+# Docker secrets
+.secrets
+/secrets/*
+
+!/secrets/.gitkeep
+!/secrets/*.example
+
+# Docker project persistent data and bind mounts
+config/*
+satisfactory-server/*
+
+!config/.gitkeep
+!satisfactory-server/.gitkeep
+
+# Docker image exports
+*.docker.tar
+*.docker.tar.gz
