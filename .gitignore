@@ -5,5 +5,10 @@
 *.env
 
 !template.env
+!placeholder.env
+
 !.template.env
+!.placeholder.env
+
 !dot.template.env
+!dot.placeholder.env
