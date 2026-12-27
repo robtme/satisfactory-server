@@ -1,0 +1,35 @@
+﻿services:
+  satisfactory-server:
+    hostname: 'satisfactory-server'
+    image: 'robtme/satisfactory-server:latest'
+    # Host mode publishes the ports directly on the labeled node.
+    ports:
+      - target: 7777
+        published: 7777
+        protocol: tcp
+        mode: host
+      - target: 7777
+        published: 7777
+        protocol: udp
+        mode: host
+      - target: 8888
+        published: 8888
+        protocol: tcp
+        mode: host
+    volumes:
+      - 'satisfactory-server:/config'
+    environment:
+      - MAXPLAYERS=4
+      - PGID=1000
+      - PUID=1000
+      - STEAMBETA=false
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 4G
+
+volumes:
+  satisfactory-server:
