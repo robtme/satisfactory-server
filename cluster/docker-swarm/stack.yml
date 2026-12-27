@@ -1,0 +1,43 @@
+﻿services:
+  satisfactory-server:
+    hostname: 'satisfactory-server'
+    image: 'robtme/satisfactory-server:latest'
+    # Host mode publishes the ports directly on the labeled node.
+    ports:
+      - target: 7777
+        published: 7777
+        protocol: tcp
+        mode: host
+      - target: 7777
+        published: 7777
+        protocol: udp
+        mode: host
+      - target: 8888
+        published: 8888
+        protocol: tcp
+        mode: host
+    volumes:
+      - 'satisfactory-server:/config'
+    environment:
+      - MAXPLAYERS=4
+      - PGID=1000
+      - PUID=1000
+      - STEAMBETA=false
+    stop_grace_period: 120s
+    # Allow up to an hour for the first game download.
+    healthcheck:
+      start_period: 1h
+    deploy:
+      replicas: 1
+      # The volume is local to a node, so the server must always run on the same one.
+      placement:
+        constraints:
+          - node.labels.satisfactory == true
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 4G
+
+volumes:
+  satisfactory-server:
