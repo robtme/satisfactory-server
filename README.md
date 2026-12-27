@@ -150,6 +150,15 @@ under the [cluster/kubernetes](https://github.com/robtme/satisfactory-server/tre
 If you are using [Helm](https://helm.sh), you can find charts for this repo on
 [ArtifactHUB](https://artifacthub.io/packages/search?ts_query_web=satisfactory&sort=relevance&page=1).
 
+### Docker Swarm
+
+If you are running a [Docker Swarm](https://docs.docker.com/engine/swarm/) cluster, we do have
+a [stack.yml](https://github.com/robtme/satisfactory-server/tree/main/cluster/docker-swarm/stack.yml) available
+under the [cluster/docker-swarm](https://github.com/robtme/satisfactory-server/tree/main/cluster/docker-swarm) directory of this repo.
+
+Game data is stored on a single node, so label the node that should run the server with `satisfactory=true` before
+deploying. Players connect to that node's IP.
+
 ## Environment Variables
 
 | Parameter               |  Default  | Function                                                  |
