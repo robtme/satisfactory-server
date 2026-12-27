@@ -143,12 +143,26 @@ connect. If you're experiencing connectivity issues since issuing a certificate,
 ### Kubernetes
 
 If you are running a [Kubernetes](https://kubernetes.io) cluster, we do have
-a [service.yaml](https://github.com/robtme/satisfactory-server/tree/main/cluster/service.yaml)
-and [statefulset.yaml](https://github.com/robtme/satisfactory-server/tree/main/cluster/statefulset.yaml) available
-under the [cluster](https://github.com/robtme/satisfactory-server/tree/main/cluster) directory of this repo.
+a [service.yaml](https://github.com/robtme/satisfactory-server/tree/main/cluster/kubernetes/service.yaml)
+and [statefulset.yaml](https://github.com/robtme/satisfactory-server/tree/main/cluster/kubernetes/statefulset.yaml) available
+under the [cluster/kubernetes](https://github.com/robtme/satisfactory-server/tree/main/cluster/kubernetes) directory of this repo.
 
 If you are using [Helm](https://helm.sh), you can find charts for this repo on
 [ArtifactHUB](https://artifacthub.io/packages/search?ts_query_web=satisfactory&sort=relevance&page=1).
+
+### K3s
+
+If you are running a [K3s](https://k3s.io) cluster, we do have
+a [service.yaml](https://github.com/robtme/satisfactory-server/tree/main/cluster/k3s/service.yaml)
+and [statefulset.yaml](https://github.com/robtme/satisfactory-server/tree/main/cluster/k3s/statefulset.yaml) available
+under the [cluster/k3s](https://github.com/robtme/satisfactory-server/tree/main/cluster/k3s) directory of this repo.
+
+These manifests require an `amd64` node and store the game data on a single node (`local-path`). To use another storage
+class, change `storageClassName` in `statefulset.yaml` before installing.
+
+If you are using [Helm](https://helm.sh), you can find charts for this repo on
+[ArtifactHUB](https://artifacthub.io/packages/search?ts_query_web=satisfactory&sort=relevance&page=1).
+
 
 ## Environment Variables
 
