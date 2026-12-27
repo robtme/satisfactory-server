@@ -71,6 +71,7 @@ spec:
     - metadata:
         name: satisfactory-config
       spec:
+        storageClassName: local-path
         accessModes: [ "ReadWriteOnce" ]
         resources:
           requests:
@@ -78,6 +79,7 @@ spec:
     - metadata:
         name: satisfactory-data
       spec:
+        storageClassName: local-path
         accessModes: [ "ReadWriteOnce" ]
         resources:
           requests:
