@@ -23,6 +23,10 @@
       - PGID=1000
       - PUID=1000
       - STEAMBETA=false
+    stop_grace_period: 120s
+    # Allow up to an hour for the first game download.
+    healthcheck:
+      start_period: 1h
     deploy:
       replicas: 1
       resources:
