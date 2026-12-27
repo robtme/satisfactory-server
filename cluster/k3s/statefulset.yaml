@@ -1,0 +1,81 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: satisfactory
+spec:
+  selector:
+    matchLabels:
+      app: satisfactory
+  serviceName: "satisfactory"
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: satisfactory
+    spec:
+      containers:
+        - name: satisfactory
+          image: robtme/satisfactory-server:latest
+          env:
+            - name: DEBUG
+              value: "false"
+            - name: MAXPLAYERS
+              value: "8"
+            - name: PGID
+              value: "1000"
+            - name: PUID
+              value: "1000"
+            - name: SKIPUPDATE
+              value: "false"
+            - name: STEAMBETA
+              value: "false"
+          ports:
+            - name: "api"
+              containerPort: 7777
+              protocol: TCP
+            - name: "game"
+              containerPort: 7777
+              protocol: UDP
+            - name: "messaging"
+              containerPort: 8888
+              protocol: TCP
+          resources:
+            requests:
+              memory: 4Gi
+            limits:
+              memory: 8Gi
+          volumeMounts:
+            - name: satisfactory-config
+              mountPath: /config
+            - name: satisfactory-data
+              mountPath: /config/gamefiles
+          # Allow up to an hour for the first game download.
+          startupProbe:
+            exec:
+              command: [ "/home/steam/healthcheck.sh" ]
+            failureThreshold: 120
+            periodSeconds: 30
+            timeoutSeconds: 10
+          livenessProbe:
+            exec:
+              command: [ "/home/steam/healthcheck.sh" ]
+            failureThreshold: 4
+            successThreshold: 1
+            periodSeconds: 30
+            timeoutSeconds: 10
+  volumeClaimTemplates:
+    - metadata:
+        name: satisfactory-config
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 1Gi
+    - metadata:
+        name: satisfactory-data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 20Gi
