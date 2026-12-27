@@ -29,6 +29,10 @@
       start_period: 1h
     deploy:
       replicas: 1
+      # The volume is local to a node, so the server must always run on the same one.
+      placement:
+        constraints:
+          - node.labels.satisfactory == true
       resources:
         limits:
           memory: 8G
