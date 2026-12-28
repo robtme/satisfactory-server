@@ -25,6 +25,17 @@ The server may run on less than 8GB of RAM, though 8GB - 16GB is still recommend
 the [the official wiki](https://satisfactory.wiki.gg/wiki/Dedicated_servers#Requirements). You may need to increase the
 container's defined `--memory` restriction as you approach the late game (or if you're playing with many 4+ players)
 
+### Recommended server specs
+
+| Concurrent players | Early- to mid-game save | Late-game save          | Very large factory or mods                    |
+|--------------------|-------------------------|-------------------------|-----------------------------------------------|
+| 1–2                | 4 vCPUs; 8 GB RAM       | 4–6 vCPUs; 12–16 GB RAM | 6 vCPUs; 16–24 GB RAM or more                 |
+| 3–4                | 4 vCPUs; 8–12 GB RAM    | 4–6 vCPUs; 16 GB RAM    | 6–8 vCPUs; 16–24 GB RAM or more               |
+| 5–8                | 4–6 vCPUs; 12–16 GB RAM | 6 vCPUs; 16–24 GB RAM   | 6–8 vCPUs; 24–32 GB RAM or more               |
+| 9–16               | 6–8 vCPUs; 16–24 GB RAM | 8 vCPUs; 24–32 GB RAM   | 8+ vCPUs; 32 GB RAM or more; testing required |
+
+---
+
 You'll need to bind a local directory to the Docker container's `/config` directory. This directory will hold the
 following directories:
 
